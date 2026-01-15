@@ -83,8 +83,8 @@ class client:
     def get_futures(self, delisted=False):
         return self.get_products('futures', delisted)
             
-    def get_options(self, delisted=False):
-        return self.get_products('options', delisted)
+    def get_options(self):
+        return self.get_products('options')
     
     def get_spot(self, delisted=False):
         return self.get_products('spot', delisted)

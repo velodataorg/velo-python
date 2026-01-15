@@ -70,8 +70,9 @@ class client:
             await self.ws.close()
             self.ws = None
 
-    def get_products(self, product_type: str):        
-        request = self.session.get(self.base_url + product_type, headers=self.headers).text
+    def get_products(self, product_type: str, delisted=False):
+        delisted = int(delisted)
+        request = self.session.get(self.base_url + product_type, params={'delisted':delisted}, headers=self.headers).text
         
         try:
             return pd.read_csv(io.StringIO(request)).to_dict('records')
@@ -79,14 +80,14 @@ class client:
             print("\nPlease check that you have provided a product_type of futures, spot, or options.\n")
             raise Exception(request.content)
 
-    def get_futures(self):
-        return self.get_products('futures')
+    def get_futures(self, delisted=False):
+        return self.get_products('futures', delisted)
             
-    def get_options(self):
-        return self.get_products('options')
+    def get_options(self, delisted=False):
+        return self.get_products('options', delisted)
     
-    def get_spot(self):
-        return self.get_products('spot')
+    def get_spot(self, delisted=False):
+        return self.get_products('spot', delisted)
 
     def add_months(self, dt, months):
         dt = pd.to_datetime(dt, unit='ms', utc=True)
